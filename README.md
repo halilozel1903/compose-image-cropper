@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-image-cropper/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-image-cropper/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-image-cropper"><img src="https://jitpack.io/v/halilozel1903/compose-image-cropper.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
 </p>
@@ -28,6 +28,14 @@ Captured from the sample app on an Android emulator by CI.
 | Free crop with grid | Circle avatar | 16:9 preset | Dark mode |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/crop-light.png" alt="Free crop frame with a rule of thirds grid over a sunset landscape" width="260"> | <img src="docs/screenshots/circle-light.png" alt="Circle crop over an illustrated portrait" width="260"> | <img src="docs/screenshots/ratios-light.png" alt="The 16:9 aspect ratio chip selected with a wide crop frame" width="260"> | <img src="docs/screenshots/crop-dark.png" alt="The crop screen in dark mode" width="260"> |
+
+<details>
+<summary>More screens in dark mode</summary>
+<br>
+
+<img src="docs/screenshots/circle-dark.png" alt="Circle crop over an illustrated portrait, in dark mode" width="260"> <img src="docs/screenshots/ratios-dark.png" alt="The 16:9 aspect ratio chip selected with a wide crop frame, in dark mode" width="260">
+
+</details>
 
 ## Why
 
@@ -64,9 +72,9 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-image-cropper:compose-image-cropper:1.0.0")
+    implementation("com.github.halilozel1903.compose-image-cropper:compose-image-cropper:1.1.0")
     // Pure Kotlin crop math only (for JVM/KMP modules):
-    // implementation("com.github.halilozel1903.compose-image-cropper:compose-image-cropper-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-image-cropper:compose-image-cropper-core:1.1.0")
 }
 ```
 
@@ -197,9 +205,20 @@ adb shell am start -n io.github.halilozel1903.cropper.sample/.MainActivity --es 
 | `cropper` | Compose: `ImageCropper`, `CropState`, `CropScreen`. Published as `compose-image-cropper` |
 | `sample` | A crop screen for a drawn landscape and portrait, with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · Pointer input (`awaitEachGesture`, pinch and pan) · Compose animation · Material 3 · GitHub Actions
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · Pointer input (`awaitEachGesture`, pinch and pan) · Compose animation · Material 3 · GitHub Actions
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
